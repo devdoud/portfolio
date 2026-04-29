@@ -1,28 +1,30 @@
 import Link from "next/link";
 import { portfolioContent } from "@/content/portfolio";
+import { ArrowUpRight } from "lucide-react";
 
 export function Stack() {
   return (
     <section id="stack" className="section-spacing">
       <h2 className="section-title">Tech I love</h2>
-      <div className="flex flex-col gap-3">
+      <div className="group/list grid grid-cols-1 sm:grid-cols-2 gap-3">
         {portfolioContent.stack.map((item) => (
-          <div
+          <Link
             key={item.name}
-            className="-mx-2 flex flex-col gap-1 rounded-md px-2 py-1 sm:flex-row sm:items-baseline sm:gap-2"
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative flex flex-col justify-between gap-2 overflow-hidden rounded-xl border border-transparent p-4 transition-all duration-300 hover:border-foreground/10 hover:bg-secondary/30 hover:shadow-sm group-hover/list:opacity-50 hover:!opacity-100"
           >
-            <Link
-              href={item.href}
-              target="_blank"
-              rel="noreferrer"
-              className="editorial-link w-fit text-[15px] font-medium text-foreground sm:text-base"
-            >
-              {item.name}
-            </Link>
-            <span className="text-sm leading-6 text-muted-foreground sm:text-[15px]">
+            <div className="flex items-center justify-between">
+              <span className="text-[15px] font-medium text-foreground sm:text-base">
+                {item.name}
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground group-hover:opacity-100" />
+            </div>
+            <span className="text-sm leading-relaxed text-muted-foreground">
               {item.description}
             </span>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

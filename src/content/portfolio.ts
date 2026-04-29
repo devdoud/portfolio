@@ -7,6 +7,8 @@ type Project = {
   title: string;
   description: string;
   href?: string;
+  stack?: string[];
+  icon?: string;
 };
 
 type StackItem = {
@@ -52,16 +54,16 @@ export const portfolioContent: {
   availability:
     "Available for freelance work, product collaborations, and thoughtful engineering teams.",
   socials: [
-    { label: "GitHub", href: "https://github.com/adeyemi" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/adeyemi" },
-    { label: "X", href: "https://twitter.com/adeyemi" },
-    { label: "Email", href: "mailto:contact@adeyemi.dev" },
+    { label: "GitHub", href: "https://github.com/devdoud" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/wadoud-boura%C3%AFma-b3893522b/" },
+    { label: "X", href: "https://x.com/WadoudBouraima" },
   ],
   thingsDone: [
     "Built and shipped product landing pages, dashboards, and internal tools with modern React stacks.",
     "Worked across frontend, backend, and integrations instead of staying in a single narrow lane.",
     "Focused on maintainable code, performance, and user experience rather than shipping visuals alone.",
     "Used AI-assisted workflows to prototype faster, review code, and improve delivery quality.",
+    "Developed robust, cross-platform mobile applications for iOS and Android using Flutter and Dart.",
   ],
   projects: [
     {
@@ -69,21 +71,29 @@ export const portfolioContent: {
       description:
         "An editorial-style personal site designed to present work, thinking, and contact points with clarity.",
       href: "https://adeyemi.dev",
+      stack: ["Next.js", "Tailwind", "Framer"],
+      icon: "layout",
     },
     {
       title: "Product dashboards",
       description:
         "Data-heavy interfaces designed to stay readable, fast, and useful for real operational workflows.",
+      stack: ["React", "PostgreSQL", "Supabase"],
+      icon: "database",
     },
     {
       title: "AI workflow experiments",
       description:
         "Prototypes exploring assistant-driven UX, automation, and faster ways to move from idea to product.",
+      stack: ["Python", "OpenAI", "Next.js"],
+      icon: "sparkles",
     },
     {
       title: "Design system starters",
       description:
         "Reusable UI foundations that help teams ship consistent product interfaces without starting from zero.",
+      stack: ["Storybook", "TypeScript", "UI/UX"],
+      icon: "component",
     },
   ],
   stack: [
@@ -116,6 +126,16 @@ export const portfolioContent: {
       name: "PostgreSQL",
       href: "https://www.postgresql.org",
       description: "A dependable database whenever product data starts to matter.",
+    },
+    {
+      name: "Flutter",
+      href: "https://flutter.dev",
+      description: "My preferred framework for crafting natively compiled, beautiful mobile applications.",
+    },
+    {
+      name: "Dart",
+      href: "https://dart.dev",
+      description: "A highly productive, type-safe language optimized for UI development.",
     },
   ],
   reads: [
