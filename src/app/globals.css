@@ -9,6 +9,9 @@
 }
 
 @theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
 
@@ -37,6 +40,10 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
+  --color-brand: hsl(var(--brand));
+  --color-brand-soft: hsl(var(--brand-soft));
+  --color-brand-ink: hsl(var(--brand-ink));
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -48,8 +55,8 @@
   }
 
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --background: 60 9% 98%;
+    --foreground: 240 6% 7%;
 
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
@@ -75,6 +82,10 @@
     --border: 214 32% 91%;
     --input: 214 32% 91%;
     --ring: 222 47% 11%;
+
+    --brand: 226 81% 55%;
+    --brand-soft: 226 90% 96%;
+    --brand-ink: 226 67% 43%;
 
     --radius: 0.5rem;
   }
@@ -107,6 +118,10 @@
     --border: 217 33% 22%;
     --input: 217 33% 22%;
     --ring: 210 40% 96.1%;
+
+    --brand: 226 95% 72%;
+    --brand-soft: 226 45% 16%;
+    --brand-ink: 226 95% 80%;
   }
 }
 
@@ -130,12 +145,20 @@
 }
 
 @layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
   .section-spacing {
-    @apply py-7 sm:py-8;
+    @apply py-14 sm:py-20;
+  }
+
+  .section-eyebrow {
+    @apply mb-2.5 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground;
   }
 
   .section-title {
-    @apply mb-4 text-lg tracking-tight text-foreground sm:text-[1.45rem];
+    @apply mb-8 text-2xl tracking-tight text-foreground sm:text-[2.1rem];
     font-family: "Geist Pixel Grid", var(--font-geist-sans), sans-serif;
     font-weight: 400;
     line-height: 1.1;

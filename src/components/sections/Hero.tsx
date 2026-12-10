@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { portfolioContent } from "@/content/portfolio";
 
 // ── Social icon map ────────────────────────────────────────────────────────────
@@ -78,55 +79,72 @@ function getSocialIcon(label: string) {
 
 export function Hero() {
   return (
-    <section className="section-spacing flex flex-col gap-6 pt-6 sm:pt-10">
-      <div className="flex items-center gap-5">
-        <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border border-border sm:h-32 sm:w-32">
-          <Image
-            src="/pro.png"
-            alt={portfolioContent.name}
-            width={128}
-            height={128}
-            className="h-full w-full object-cover object-top"
-            priority
-          />
-        </div>
+    <section
+      id="top"
+      className="flex flex-col-reverse gap-12 pb-16 pt-14 sm:pt-20 md:flex-row md:items-center md:gap-14 md:pb-24"
+    >
+      <div className="flex min-w-0 flex-1 flex-col gap-6">
+        <p className="font-mono text-xs uppercase tracking-[0.08em] text-brand">
+          {portfolioContent.role}
+        </p>
+        <h1 className="editorial-heading text-[2.6rem] leading-[1.04] text-foreground sm:text-6xl">
+          I turn rough ideas into clean, useful products.
+        </h1>
+        <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+          {portfolioContent.intro}
+        </p>
 
-        <div className="space-y-1">
-          <h1 className="editorial-heading text-4xl text-foreground sm:text-5xl">
-            {portfolioContent.name}
-          </h1>
-          <p className="text-[15px] text-muted-foreground sm:text-base">
-            {portfolioContent.role}
-          </p>
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="#projects"
+            className="group inline-flex h-11 items-center gap-2 rounded-lg bg-foreground px-5 text-[15px] font-medium text-background transition hover:opacity-90"
+          >
+            See my work
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex h-11 items-center rounded-lg border border-border bg-card px-5 text-[15px] font-medium text-foreground transition hover:border-foreground/30"
+          >
+            Get in touch
+          </a>
+
+          <div className="ml-1 flex items-center gap-1">
+            {portfolioContent.socials.map((social) => {
+              const Icon = getSocialIcon(social.label);
+              return (
+                <Link
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noreferrer" : undefined}
+                  aria-label={social.label}
+                  title={social.label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
+                >
+                  {Icon ? (
+                    <Icon className="h-[18px] w-[18px]" />
+                  ) : (
+                    <span className="text-xs font-medium">{social.label[0]}</span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      <p className="max-w-2xl text-[15px] leading-7 text-muted-foreground sm:text-base">
-        {portfolioContent.intro}
-      </p>
-
-      {/* Social icons */}
-      <div className="flex flex-wrap items-center gap-3">
-        {portfolioContent.socials.map((social) => {
-          const Icon = getSocialIcon(social.label);
-          return (
-            <Link
-              key={social.label}
-              href={social.href}
-              target={social.href.startsWith("http") ? "_blank" : undefined}
-              rel={social.href.startsWith("http") ? "noreferrer" : undefined}
-              aria-label={social.label}
-              title={social.label}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-transparent text-muted-foreground transition-all duration-200 hover:border-foreground/40 hover:bg-foreground/5 hover:text-foreground hover:scale-110 active:scale-95"
-            >
-              {Icon ? (
-                <Icon className="h-4 w-4" />
-              ) : (
-                <span className="text-xs font-medium">{social.label[0]}</span>
-              )}
-            </Link>
-          );
-        })}
+      <div className="relative w-40 shrink-0 sm:w-52 md:w-72">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-secondary">
+          <Image
+            src="/pro.png"
+            alt={portfolioContent.name}
+            fill
+            sizes="(max-width: 768px) 208px, 288px"
+            className="object-cover object-top"
+            priority
+          />
+        </div>
       </div>
     </section>
   );
