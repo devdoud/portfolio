@@ -14,14 +14,14 @@ export function Contact() {
         <p className="text-[15px] leading-7 text-background/70 sm:text-base">
           {portfolioContent.availability}
         </p>
-        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <ul className="mt-3 flex flex-wrap gap-x-5 text-sm">
           {portfolioContent.socials.map((social) => (
             <li key={social.label}>
               <a
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-background/80 underline decoration-background/30 underline-offset-4 transition hover:text-background hover:decoration-background"
+                className="inline-flex min-h-11 items-center gap-1 text-background/80 underline decoration-background/30 underline-offset-4 transition hover:text-background hover:decoration-background"
               >
                 {social.label}
                 <ArrowUpRight className="h-3.5 w-3.5" />

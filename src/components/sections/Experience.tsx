@@ -70,13 +70,14 @@ export function Experience() {
                         {item.company} · {item.location}
                       </span>
                     </span>
-                    <span
-                      className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground transition-transform duration-300",
-                        isOpen && "rotate-45"
-                      )}
-                    >
-                      <Plus className="h-4 w-4" />
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground">
+                      <Plus
+                        className={cn(
+                          "h-4 w-4 transition-transform duration-300",
+                          isOpen && "rotate-45"
+                        )}
+                        aria-hidden="true"
+                      />
                     </span>
                   </button>
                 </h3>

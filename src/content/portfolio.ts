@@ -59,6 +59,8 @@ type StackItem = {
 export const portfolioContent: {
   siteName: string;
   name: string;
+  /** Full legal name, used for search engines (JSON-LD). */
+  fullName: string;
   role: string;
   email: string;
   intro: string;
@@ -72,6 +74,7 @@ export const portfolioContent: {
 } = {
   siteName: "adeyemi.dev",
   name: "Adeyemi",
+  fullName: "Wadoud Adeyemi Bouraima",
   role: "Software Engineer · Flutter Developer",
   email: "contact@adeyemi.dev",
   intro:

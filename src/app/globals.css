@@ -139,8 +139,15 @@
     @apply bg-foreground text-background;
   }
 
-  a {
-    @apply outline-none;
+  :focus-visible {
+    outline: 2px solid hsl(var(--brand));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 

@@ -137,7 +137,7 @@ export function Hero() {
       <div className="relative w-40 shrink-0 sm:w-52 md:w-72">
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-secondary">
           <Image
-            src="/pro.png"
+            src="/pro.jpg"
             alt={portfolioContent.name}
             fill
             sizes="(max-width: 768px) 208px, 288px"

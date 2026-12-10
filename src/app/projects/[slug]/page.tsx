@@ -28,7 +28,13 @@ export async function generateMetadata({
   return {
     title,
     description: project.description,
-    openGraph: { title, description: project.description, type: "article" },
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      title,
+      description: project.description,
+      type: "article",
+      url: `/projects/${project.slug}`,
+    },
     twitter: { card: "summary_large_image", title, description: project.description },
   };
 }
@@ -45,12 +51,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   return (
     <main className="flex min-h-screen flex-col">
       <Navbar />
-      <div className="page-container flex flex-1 flex-col pb-16">
+      <div id="content" className="page-container flex flex-1 flex-col pb-16">
         {/* Header */}
         <header className="pb-10 pt-10 sm:pt-14">
           <Link
             href="/#projects"
-            className="group mb-10 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition hover:text-foreground"
+            className="group mb-8 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground transition hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             All projects

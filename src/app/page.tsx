@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col">
       <Navbar />
-      <div className="page-container flex flex-1 flex-col pb-16">
+      <div id="content" className="page-container flex flex-1 flex-col pb-16">
         <Hero />
         <div className="divide-y divide-border/70">
           <Experience />

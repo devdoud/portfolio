@@ -56,13 +56,42 @@ function BrowserPreview() {
   );
 }
 
+/** Phone mock-up: shows the first screenshot, or an abstract app screen. */
+function PhonePreview({ shot }: { shot?: Project["screenshots"][number] }) {
+  return (
+    <div className="flex min-h-72 items-end justify-center overflow-hidden bg-brand-soft px-6 pt-8 sm:pt-10">
+      <div className="w-[200px] rounded-t-[2rem] border border-b-0 border-border bg-card p-2 pb-0 shadow-[0_10px_30px_-12px] shadow-brand/30 transition-transform duration-500 group-hover:-translate-y-1.5">
+        <div className="relative h-[260px] overflow-hidden rounded-t-[1.5rem] bg-secondary">
+          {shot ? (
+            <Image src={shot.src} alt={shot.alt} fill sizes="200px" className="object-cover object-top" />
+          ) : (
+            <div className="flex flex-col gap-2.5 p-4" aria-hidden="true">
+              <div className="mx-auto mb-2 h-1.5 w-12 rounded-full bg-border" />
+              <div className="h-3 w-2/3 rounded bg-foreground" />
+              <div className="h-2 w-full rounded bg-card" />
+              <div className="h-24 rounded-xl bg-brand/25" />
+              <div className="grid grid-cols-2 gap-2">
+                <div className="h-14 rounded-lg bg-card" />
+                <div className="h-14 rounded-lg bg-card" />
+              </div>
+              <div className="h-9 rounded-lg bg-foreground" />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function FeaturedProject({ project }: { project: Project }) {
   return (
     <ProjectLink
       project={project}
       className="group mb-5 grid overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/25 md:grid-cols-[1.25fr_1fr]"
     >
-      {project.screenshots[0] ? (
+      {project.platform === "mobile" ? (
+        <PhonePreview shot={project.screenshots[0]} />
+      ) : project.screenshots[0] ? (
         <div className="relative min-h-64 overflow-hidden bg-brand-soft">
           <Image
             src={project.screenshots[0].src}
