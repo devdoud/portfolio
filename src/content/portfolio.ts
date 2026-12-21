@@ -32,6 +32,8 @@ export type Project = {
   problem?: string;
   /** "What I built" bullets on the project page. */
   features?: string[];
+  /** Wide 16:9 image shown under the header on the project page. */
+  cover?: Screenshot;
   /** Empty = placeholder frames are shown on the project page. */
   screenshots: Screenshot[];
 };
@@ -111,7 +113,7 @@ export const portfolioContent: {
       start: "2023",
       end: "Present",
       summary:
-        "Platform helping doctors in Benin find, reserve and track compatible blood products across blood banks.",
+        "Platform connecting doctors, blood banks and donors in Benin: blood search and reservation, stock management and calls for donors.",
       highlights: [
         "Full product: NestJS API, Flutter app, PostgreSQL + PostGIS proximity search, Prisma, Redis, Docker.",
         "Reservations secured by signed QR codes verified at pickup.",
@@ -147,18 +149,73 @@ export const portfolioContent: {
       featured: true,
       role: "Design, architecture & development",
       description:
-        "Find, reserve and track compatible blood bags across blood banks in Benin — with signed QR codes for traceability.",
+        "Connects doctors, blood banks and donors in Benin: find and reserve compatible blood, manage stock and call donors in — with signed QR codes for traceability.",
       href: "https://github.com/devdoud/blood4all_new_version",
       stack: ["NestJS", "Flutter", "PostGIS", "Prisma", "Redis", "Docker"],
       problem:
-        "Finding a compatible blood product means checking blood banks one by one. Blood4All gives doctors in Benin a single place to find, reserve and track blood products across blood banks.",
+        "Finding a compatible blood product means checking blood banks one by one, and a bank running short has few ways to reach donors. Blood4All brings the three sides into one app: doctors find and reserve blood, blood banks manage their stock and requests, and donors know when and where their blood is needed.",
       features: [
-        "Proximity search for compatible blood products with PostgreSQL + PostGIS.",
+        "Doctors: search by patient blood group, product and urgency; compatible blood banks sorted by distance with PostgreSQL + PostGIS.",
+        "Blood banks: stock by blood group with alert thresholds, an inbox to accept or refuse requests, and a QR scan to release bags at pickup.",
+        "Donors: calls from blood banks that need their group, appointment booking, a map of nearby banks, a donation log and a pre-donation questionnaire.",
         "Reservations secured by signed QR codes, verified at pickup for traceability.",
-        "Full product: NestJS API, Flutter app, Prisma, Redis and Docker.",
+        "Full product: NestJS API, Flutter app with light and dark themes, Prisma, Redis and Docker.",
         "CI with GitHub Actions: lint, build and 74 unit tests on every pull request.",
       ],
-      screenshots: [],
+      cover: {
+        src: "/projects/blood4all/cover.png",
+        alt: "Blood4All: donor home, blood bank stock and pre-donation questionnaire on three phones",
+      },
+      screenshots: [
+        {
+          src: "/projects/blood4all/20-medecin-recherche.png",
+          alt: "Doctor search: patient blood group, product, number of bags and urgency",
+        },
+        {
+          src: "/projects/blood4all/21-medecin-resultats.png",
+          alt: "Search results: blood banks with compatible bags, sorted by distance",
+        },
+        {
+          src: "/projects/blood4all/23-medecin-suivi.png",
+          alt: "Reservation ready for pickup with a QR code and a time-limited code",
+        },
+        {
+          src: "/projects/blood4all/31-banque-reservations.png",
+          alt: "Blood bank inbox: doctors' requests to accept or refuse, by urgency",
+        },
+        {
+          src: "/projects/blood4all/30-banque-tableau.png",
+          alt: "Blood bank stock by blood group with low-stock and shortage alerts",
+        },
+        {
+          src: "/projects/blood4all/32-banque-verdict.png",
+          alt: "Pickup scan: valid QR code, bags to release, doctor and patient details",
+        },
+        {
+          src: "/projects/blood4all/10-donneur-accueil.png",
+          alt: "Donor home: confirmed blood group, eligibility and a blood bank's call for O+",
+        },
+        {
+          src: "/projects/blood4all/13-donneur-alerte.png",
+          alt: "Donor answering a blood bank's call by picking a day and time slot",
+        },
+        {
+          src: "/projects/blood4all/14-donneur-carte.png",
+          alt: "Map of nearby blood banks with opening hours and booking",
+        },
+        {
+          src: "/projects/blood4all/15-donneur-carnet.png",
+          alt: "Donor log: donations, visits and milestones",
+        },
+        {
+          src: "/projects/blood4all/16-questionnaire.png",
+          alt: "Pre-donation health questionnaire",
+        },
+        {
+          src: "/projects/blood4all/11-donneur-accueil-sombre.png",
+          alt: "Donor home in dark mode",
+        },
+      ],
     },
     {
       slug: "majestic-cinema",

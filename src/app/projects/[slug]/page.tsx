@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
@@ -92,6 +93,20 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             )}
           </div>
         </header>
+
+        {/* Cover */}
+        {project.cover && (
+          <div className="relative mb-12 aspect-video overflow-hidden rounded-2xl border border-border bg-secondary sm:mb-16">
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="object-cover"
+            />
+          </div>
+        )}
 
         {/* Screenshots */}
         <section aria-label="Screenshots">
