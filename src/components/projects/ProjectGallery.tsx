@@ -11,15 +11,20 @@ const PLACEHOLDER_COUNT = { mobile: 4, web: 3 } as const;
 
 function DeviceFrame({
   platform,
+  aspect = "9 / 19.5",
   children,
 }: {
   platform: Project["platform"];
+  aspect?: string;
   children: React.ReactNode;
 }) {
   if (platform === "mobile") {
     return (
       <div className="w-[220px] shrink-0 rounded-[2.2rem] border border-border bg-card p-2 shadow-[0_20px_40px_-24px] shadow-foreground/25 sm:w-[240px]">
-        <div className="relative aspect-[9/19.5] overflow-hidden rounded-[1.75rem] bg-secondary">
+        <div
+          className="relative overflow-hidden rounded-[1.75rem] bg-secondary"
+          style={{ aspectRatio: aspect }}
+        >
           {children}
         </div>
       </div>
@@ -95,7 +100,7 @@ export function ProjectGallery({ project }: { project: Project }) {
                     aria-label={`Enlarge screenshot: ${shot.alt}`}
                     className="group block cursor-zoom-in rounded-[2.2rem] text-left"
                   >
-                    <DeviceFrame platform={project.platform}>
+                    <DeviceFrame platform={project.platform} aspect={project.screenAspect}>
                       <Image
                         src={shot.src}
                         alt={shot.alt}
@@ -109,7 +114,7 @@ export function ProjectGallery({ project }: { project: Project }) {
               ))
             : Array.from({ length: PLACEHOLDER_COUNT[project.platform] }, (_, index) => (
                 <li key={index} className="snap-start">
-                  <DeviceFrame platform={project.platform}>
+                  <DeviceFrame platform={project.platform} aspect={project.screenAspect}>
                     <Placeholder index={index} slug={project.slug} />
                   </DeviceFrame>
                 </li>

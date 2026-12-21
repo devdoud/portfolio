@@ -18,6 +18,8 @@ export type Project = {
   slug: string;
   /** Which device frame the screenshots are shown in. */
   platform: "mobile" | "web";
+  /** Width / height of the phone screen, e.g. "1080 / 2043". Default "9 / 19.5". */
+  screenAspect?: string;
   title: string;
   description: string;
   href?: string;
@@ -241,15 +243,59 @@ export const portfolioContent: {
       categories: ["Mobile", "Backend"],
       year: "2026",
       role: "Full stack & mobile development",
-      description: "Video streaming platform with Mobile Money subscriptions.",
+      description:
+        "Pay-per-episode video streaming: viewers buy coins with Mobile Money and unlock series one episode at a time.",
       stack: ["Flutter", "NestJS", "KKiaPay"],
       clientProject: true,
       features: [
-        "Flutter streaming app for viewers.",
+        "Flutter streaming app: featured series, continue watching, catalogue search, series pages and a video player.",
+        "Pay-per-episode model: episodes unlocked with coins one at a time, or a whole series at a discount.",
+        "Coin wallet: packs priced in CFA francs, paid by Mobile Money through KKiaPay or by card, with a transaction history and optional auto-unlock of the next episode.",
         "NestJS API and an admin dashboard to manage the platform.",
-        "Subscriptions paid with Mobile Money through KKiaPay.",
       ],
-      screenshots: [],
+      screenAspect: "1080 / 2043",
+      screenshots: [
+        {
+          src: "/projects/noli/02-accueil.png",
+          alt: "Home screen with a featured series, genre tabs and Watch / My list buttons",
+        },
+        {
+          src: "/projects/noli/03-accueil-rangees.png",
+          alt: "Home rows: continue watching with progress, and recommended series",
+        },
+        {
+          src: "/projects/noli/04-explorer.png",
+          alt: "Explore screen: series search and catalogue grid",
+        },
+        {
+          src: "/projects/noli/05-fiche-serie.png",
+          alt: "Series page with rating, genres, episodes and an unlock-the-series button",
+        },
+        {
+          src: "/projects/noli/06-episodes-verrouilles.png",
+          alt: "Episode list: first episodes free, the next ones locked behind coins",
+        },
+        {
+          src: "/projects/noli/07-deblocage.png",
+          alt: "Unlock sheet: pay 2 coins for an episode or 7 coins for the whole series",
+        },
+        {
+          src: "/projects/noli/08-lecteur.png",
+          alt: "Video player with seek controls and the season's episode list",
+        },
+        {
+          src: "/projects/noli/09-profil-coins.png",
+          alt: "Profile with coin balance, auto-unlock setting and Buy coins button",
+        },
+        {
+          src: "/projects/noli/10-boutique.png",
+          alt: "Coin packs priced in CFA francs, paid by Mobile Money or card",
+        },
+        {
+          src: "/projects/noli/11-historique.png",
+          alt: "Coin history: purchases and unlocked episodes with running balance",
+        },
+      ],
     },
     {
       slug: "osho",
