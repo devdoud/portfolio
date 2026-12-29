@@ -326,17 +326,6 @@ export const portfolioContent: {
       features: ["Mobile Money payments through FedaPay."],
       screenshots: [],
     },
-    {
-      slug: "tcheke",
-      platform: "mobile",
-      title: "Tchéké",
-      categories: ["Mobile"],
-      year: "2025",
-      description: "Classifieds app for cars, houses and electronics.",
-      stack: ["Flutter", "GetX"],
-      href: "https://github.com/devdoud/tcheke",
-      screenshots: [],
-    },
   ],
   stack: [
     {
