@@ -314,18 +314,6 @@ export const portfolioContent: {
       ],
       screenshots: [],
     },
-    {
-      slug: "agroshop",
-      platform: "web",
-      title: "AgroShop",
-      categories: ["Web"],
-      year: "2025",
-      description: "Marketplace for farmers and artisans with Mobile Money payments.",
-      stack: ["React", "Redux", "Tailwind", "FedaPay"],
-      href: "https://github.com/devdoud/agroshop",
-      features: ["Mobile Money payments through FedaPay."],
-      screenshots: [],
-    },
   ],
   stack: [
     {
